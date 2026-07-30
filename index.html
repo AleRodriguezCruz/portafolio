@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ale Rodríguez Cruz — Desarrolladora de software</title>
+<meta name="description" content="Portafolio de Ale Rodríguez Cruz — desarrollo web full-stack con Vue, Python/FastAPI y Next.js.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#111212;
+    --ink-2:#171919;
+    --card:#1B1D1D;
+    --line:rgba(237,233,224,0.11);
+    --line-strong:rgba(237,233,224,0.22);
+    --paper:#EDE9E0;
+    --paper-dim:#9C9A91;
+    --paper-faint:#6E6D66;
+    --emerald:#7FA88E;
+    --emerald-soft:rgba(127,168,142,0.14);
+    --gold:#C9A961;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    font-size:16px;
+    line-height:1.6;
+  }
+  ::selection{background:var(--emerald);color:var(--ink);}
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+
+  .wrap{max-width:960px;margin:0 auto;padding:0 32px;}
+  @media(max-width:640px){.wrap{padding:0 22px;}}
+
+  .serif{font-family:'Fraunces',serif;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--emerald);
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:'';width:22px;height:1px;background:var(--emerald);}
+
+  /* ===== NAV ===== */
+  nav{
+    position:sticky;top:0;z-index:20;
+    background:rgba(17,18,18,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:18px 0;
+  }
+  .nav-mark{font-family:'Fraunces',serif;font-size:18px;font-weight:500;letter-spacing:.01em;}
+  .nav-mark span{color:var(--emerald);}
+  .nav-links{display:flex;gap:28px;font-size:13px;color:var(--paper-dim);}
+  .nav-links a{text-decoration:none;transition:.15s;}
+  .nav-links a:hover{color:var(--paper);}
+  @media(max-width:560px){.nav-links{gap:16px;font-size:12px;}}
+
+  /* ===== HERO ===== */
+  .hero{padding:96px 0 88px;position:relative;}
+  .hero .eyebrow{margin-bottom:26px;}
+  .hero h1{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    font-size:clamp(42px,6.4vw,76px);
+    line-height:1.04;
+    margin:0 0 26px;
+    letter-spacing:-0.01em;
+    max-width:820px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--emerald);
+    font-weight:400;
+  }
+  .hero-lede{
+    font-size:18px;
+    color:var(--paper-dim);
+    max-width:560px;
+    margin:0 0 40px;
+    line-height:1.7;
+  }
+  .hero-lede a{color:var(--paper);text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:3px;}
+  .hero-lede a:hover{text-decoration-color:var(--emerald);}
+
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:64px;}
+  .btn{
+    font-size:14px;
+    padding:13px 22px;
+    border-radius:2px;
+    text-decoration:none;
+    display:inline-flex;align-items:center;gap:8px;
+    transition:.18s;
+    border:1px solid transparent;
+  }
+  .btn-primary{background:var(--paper);color:var(--ink);font-weight:500;}
+  .btn-primary:hover{background:var(--emerald);}
+  .btn-outline{border-color:var(--line-strong);color:var(--paper);}
+  .btn-outline:hover{border-color:var(--paper);}
+
+  .stat-row{
+    display:flex;gap:0;
+    border-top:1px solid var(--line);
+  }
+  .stat{
+    flex:1;
+    padding:24px 24px 0 0;
+    border-right:1px solid var(--line);
+  }
+  .stat:last-child{border-right:none;}
+  .stat b{
+    display:block;font-family:'Fraunces',serif;font-weight:500;
+    font-size:34px;color:var(--paper);margin-bottom:4px;
+  }
+  .stat span{font-size:12px;color:var(--paper-faint);text-transform:uppercase;letter-spacing:.08em;}
+  @media(max-width:640px){
+    .stat-row{flex-wrap:wrap;}
+    .stat{flex:1 1 50%;border-right:none;margin-bottom:20px;}
+  }
+
+  /* ===== SECTIONS ===== */
+  .section{padding:88px 0;border-top:1px solid var(--line);}
+  .section-head{margin-bottom:48px;max-width:640px;}
+  .section-head h2{
+    font-family:'Fraunces',serif;font-weight:500;
+    font-size:clamp(28px,4vw,38px);
+    margin:16px 0 14px;letter-spacing:-0.01em;
+  }
+  .section-head p{color:var(--paper-dim);font-size:15.5px;margin:0;}
+
+  /* ===== FEATURED ===== */
+  .feat-grid{display:flex;flex-direction:column;}
+  .feat-row{
+    display:grid;
+    grid-template-columns:64px 1fr auto;
+    gap:24px;
+    align-items:start;
+    padding:34px 0;
+    border-top:1px solid var(--line);
+    text-decoration:none;color:inherit;
+    transition:.2s;
+  }
+  .feat-grid > a:first-child{border-top:none;}
+  .feat-row:hover{background:linear-gradient(90deg, rgba(127,168,142,0.05), transparent);}
+  .feat-index{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;color:var(--paper-faint);
+    padding-top:6px;
+  }
+  .feat-body h3{
+    font-family:'Fraunces',serif;font-weight:500;font-size:23px;
+    margin:0 0 8px;
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  }
+  .feat-body p{
+    color:var(--paper-dim);font-size:14.5px;margin:0;max-width:460px;line-height:1.6;
+  }
+  .live-chip{
+    font-family:'IBM Plex Mono',monospace;font-size:10.5px;
+    color:var(--emerald);border:1px solid rgba(127,168,142,0.35);
+    padding:3px 9px;border-radius:20px;
+    display:inline-flex;align-items:center;gap:6px;
+    text-transform:uppercase;letter-spacing:.06em;
+  }
+  .live-chip::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--emerald);}
+  .feat-meta{
+    display:flex;flex-direction:column;align-items:flex-end;gap:10px;
+    font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--paper-faint);
+    padding-top:8px;white-space:nowrap;
+  }
+  .feat-arrow{
+    width:34px;height:34px;border-radius:50%;border:1px solid var(--line-strong);
+    display:flex;align-items:center;justify-content:center;
+    transition:.2s;flex-shrink:0;
+  }
+  .feat-row:hover .feat-arrow{background:var(--emerald);border-color:var(--emerald);color:var(--ink);transform:rotate(45deg);}
+  @media(max-width:640px){
+    .feat-row{grid-template-columns:1fr auto;}
+    .feat-index{display:none;}
+  }
+
+  /* ===== ALL PROJECTS ===== */
+  .filterbar{display:flex;gap:24px;align-items:center;margin-bottom:8px;flex-wrap:wrap;
+    border-bottom:1px solid var(--line);padding-bottom:18px;}
+  .search{
+    background:transparent;border:none;border-bottom:1px solid var(--line-strong);
+    padding:8px 2px;color:var(--paper);font-family:'Inter',sans-serif;font-size:14px;
+    flex:1;min-width:180px;
+  }
+  .search::placeholder{color:var(--paper-faint);}
+  .search:focus{outline:none;border-color:var(--emerald);}
+  .tabgroup{display:flex;gap:4px;flex-wrap:wrap;}
+  .tab{
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;
+    padding:7px 12px;border-radius:20px;border:1px solid transparent;
+    background:transparent;color:var(--paper-faint);cursor:pointer;transition:.15s;
+  }
+  .tab:hover{color:var(--paper);}
+  .tab.active{background:var(--emerald-soft);color:var(--emerald);border-color:rgba(127,168,142,0.3);}
+
+  .plist{margin-top:6px;}
+  .prow{
+    display:grid;grid-template-columns:1fr auto auto auto;
+    gap:18px;align-items:center;
+    padding:15px 0;border-bottom:1px solid var(--line);
+    text-decoration:none;color:var(--paper);
+    transition:.15s;
+  }
+  .prow:hover{padding-left:8px;color:var(--emerald);}
+  .prow-name{font-size:14.5px;font-weight:500;word-break:break-word;}
+  .prow-desc{color:var(--paper-faint);font-weight:400;}
+  .prow-lang{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--paper-faint);min-width:80px;text-align:right;}
+  .prow-date{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--paper-faint);min-width:44px;text-align:right;}
+  .prow-dot{width:16px;text-align:center;}
+  .prow-dot span{width:5px;height:5px;border-radius:50%;background:var(--emerald);display:inline-block;}
+  @media(max-width:560px){
+    .prow{grid-template-columns:1fr auto;}
+    .prow-date{display:none;}
+  }
+  .empty{padding:36px 0;color:var(--paper-faint);font-size:14px;text-align:center;}
+  .count-note{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--paper-faint);margin-top:14px;}
+
+  details.course{margin-top:36px;border-top:1px solid var(--line);padding-top:20px;}
+  details.course summary{
+    cursor:pointer;font-size:13.5px;color:var(--paper-dim);
+    list-style:none;display:flex;align-items:center;gap:10px;
+  }
+  details.course summary::-webkit-details-marker{display:none;}
+  details.course summary::before{
+    content:'+';font-family:'Fraunces',serif;color:var(--emerald);font-size:17px;
+    width:20px;transition:.2s;
+  }
+  details.course[open] summary::before{content:'–';}
+  details.course summary:hover{color:var(--paper);}
+
+  /* ===== FOOTER ===== */
+  footer{
+    border-top:1px solid var(--line);
+    padding:56px 0 60px;
+  }
+  .footer-top{
+    display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;
+    margin-bottom:40px;
+  }
+  footer h2{
+    font-family:'Fraunces',serif;font-weight:500;font-size:clamp(30px,4.2vw,44px);
+    margin:0;max-width:480px;letter-spacing:-0.01em;
+  }
+  .footer-links{display:flex;flex-direction:column;gap:10px;align-items:flex-end;}
+  .footer-links a{
+    font-size:14px;text-decoration:none;color:var(--paper-dim);
+    display:flex;align-items:center;gap:8px;transition:.15s;
+  }
+  .footer-links a:hover{color:var(--emerald);}
+  .footer-bottom{
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+    padding-top:24px;border-top:1px solid var(--line);
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--paper-faint);
+  }
+
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1;transform:none;transition:none;}
+    .feat-row, .prow, .btn, .feat-arrow{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <div class="nav-mark">Ale<span>.</span>Rodríguez</div>
+    <div class="nav-links">
+      <a href="#destacados">Destacados</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Desarrolladora de software</p>
+    <h1>Construyo productos digitales <em>de principio a fin.</em></h1>
+    <p class="hero-lede">Del backend en FastAPI a la interfaz en Vue o Next.js. Estos son proyectos reales, prácticas y experimentos reunidos desde mi <a href="https://github.com/AleRodriguezCruz" target="_blank" rel="noopener">GitHub</a>.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#destacados">Ver trabajo destacado</a>
+      <a class="btn btn-outline" href="https://github.com/AleRodriguezCruz" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><b>55</b><span>Repositorios</span></div>
+      <div class="stat"><b>10</b><span>En producción</span></div>
+      <div class="stat"><b id="langCount">—</b><span>Lenguajes</span></div>
+      <div class="stat"><b>2024</b><span>Primer commit</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="destacados">
+    <div class="section-head">
+      <p class="eyebrow">Selección</p>
+      <h2>Trabajo destacado</h2>
+      <p>Proyectos con demo funcionando en producción — de tiendas en línea a herramientas con IA.</p>
+    </div>
+    <div class="feat-grid" id="featuredGrid"></div>
+  </section>
+
+  <section class="section" id="proyectos">
+    <div class="section-head">
+      <p class="eyebrow">Archivo</p>
+      <h2>Todos los proyectos</h2>
+      <p>El resto del repositorio — filtrable por lenguaje o por nombre.</p>
+    </div>
+    <div class="filterbar">
+      <input class="search" id="searchInput" placeholder="Buscar proyecto…" />
+      <div class="tabgroup" id="tabgroup"><button class="tab active" data-lang="all">Todos</button></div>
+    </div>
+    <div class="plist" id="projectList"></div>
+    <p class="count-note" id="countNote"></p>
+
+    <details class="course">
+      <summary>Prácticas y ejercicios de clase (18)</summary>
+      <div class="plist" id="courseList" style="margin-top:14px;"></div>
+    </details>
+  </section>
+</div>
+
+<footer id="contacto">
+  <div class="wrap">
+    <div class="footer-top">
+      <h2>¿Construyendo algo? Hablemos.</h2>
+      <div class="footer-links">
+        <a href="https://github.com/AleRodriguezCruz" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Ale Rodríguez Cruz — Morelos, México</span>
+      <span>Actualizado con datos reales de GitHub</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const DATA = {"featured": [{"name": "kitchenguard", "description": null, "language": "Vue", "stars": 0, "url": "https://github.com/AleRodriguezCruz/kitchenguard", "demo": "https://kitchenguard-six.vercel.app", "updated": "2026-05-22"}, {"name": "envialo", "description": "Clon de WeTransfer con FastAPI, PostgreSQL y Supabase", "language": "Python", "stars": 0, "url": "https://github.com/AleRodriguezCruz/envialo", "demo": null, "updated": "2026-04-14"}, {"name": "pokedesk", "description": null, "language": "Vue", "stars": 0, "url": "https://github.com/AleRodriguezCruz/pokedesk", "demo": "https://pokedesk-zeta.vercel.app", "updated": "2026-03-01"}, {"name": "sistema-medico", "description": null, "language": "JavaScript", "stars": 0, "url": "https://github.com/AleRodriguezCruz/sistema-medico", "demo": null, "updated": "2025-12-05"}, {"name": "Emprende-IA", "description": null, "language": "Python", "stars": 0, "url": "https://github.com/AleRodriguezCruz/Emprende-IA", "demo": "https://emprende-ia.vercel.app", "updated": "2025-10-21"}, {"name": "microdosisdesalud", "description": null, "language": "HTML", "stars": 0, "url": "https://github.com/AleRodriguezCruz/microdosisdesalud", "demo": "https://microdosisdesalud.vercel.app", "updated": "2025-09-28"}, {"name": "tienda-bienestar-femenino", "description": null, "language": "CSS", "stars": 0, "url": "https://github.com/AleRodriguezCruz/tienda-bienestar-femenino", "demo": "https://tienda-bienestar-femenino.vercel.app", "updated": "2025-08-08"}, {"name": "Tienda-virtual", "description": "Tienda virtual", "language": "CSS", "stars": 0, "url": "https://github.com/AleRodriguezCruz/Tienda-virtual", "demo": "https://tienda-virtual-phi.vercel.app", "updated": "2025-07-29"}, {"name": "landingPage", "description": "landing page de Lumitech", "language": "JavaScript", "stars": 0, "url": "https://github.com/AleRodriguezCruz/landingPage", "demo": "https://landing-page-kappa-cyan.vercel.app", "updated": "2025-01-22"}, {"name": "Sistema-de-Tickets", "description": "Sistema de Tickets", "language": "PHP", "stars": 0, "url": "https://github.com/AleRodriguezCruz/Sistema-de-Tickets", "demo": "https://sistema-de-tickets-lake.vercel.app", "updated": "2025-01-22"}], "projects": [{"name": "KitchenGuard_API", "description": null, "language": "Python", "stars": 0, "url": "https://github.com/AleRodriguezCruz/KitchenGuard_API", "demo": null, "updated": "2026-05-22"}, {"name": "kitchenguard-api", "description": null, "language": "JavaScript", "stars": 0, "url": "https://github.com/AleRodriguezCruz/kitchenguard-api", "demo": "https://kitchenguard-api.vercel.app", "updated": "2026-04-28"}, {"name": "supabase", "description": null, "language": "Vue", "stars": 0, "url": "https://github.com/AleRodriguezCruz/supabase", "demo": "https://supabase-seven-ebon.vercel.app", "updated": "2026-04-27"}, {"name": "Emprende--IA", "description": null, "language": "Python", "stars": 0, "url": "https://github.com/AleRodriguezCruz/Emprende--IA", "demo": null, "updated": "2025-12-10"}, {"name": "back-Emprende-IA", "description": null, "language": "Python", "stars": 0, "url": "https://github.com/AleRodriguezCruz/back-Emprende-IA", "demo": "https://back-emprende-ia.vercel.app", "updated": "2025-11-12"}, {"name": "ventas.swapmeet", "description": null, "language": "HTML", "stars": 0, "url": "https://github.com/AleRodriguezCruz/ventas.swapmeet", "demo": "https://ventasswapmeet.vercel.app", "updated": "2025-09-03"}, {"name": "ventas", "description": "saldos", "language": "HTML", "stars": 0, "url": "https://github.com/AleRodriguezCruz/ventas", "demo": null, "updated": "2025-09-03"}, {"name": "Ventas.Luna", "description": null, "language": "HTML", "stars": 0, "url": "https://github.com/AleRodriguezCruz/Ventas.Luna", "demo": null, "updated": "2025-09-03"}, {"name": "dosis-de-salud", "description": null, "language": "HTML", "stars": 0, "url": "https://github.com/AleRodriguezCruz/dosis-de-salud", "demo": "https://dosis-de-salud.vercel.app", "updated": "2025-08-08"}, {"name": "luna-distribuidores", "description": null, "language": "TypeScript", "stars": 0, "url": "https://github.com/AleRodriguezCruz/luna-distribuidores", "demo": null, "updated": "2025-08-06"}, {"name": "nextjs-commercetienda", "description": null, "language": "TypeScript", "stars": 0, "url": "https://github.com/AleRodriguezCruz/nextjs-commercetienda", "demo": null, "updated": "2025-07-29"}, {"name": "n-reinas", "description": "algoritmo backtracking", "language": "Clojure", "stars": 0, "url": "https://github.com/AleRodriguezCruz/n-reinas", "demo": null, "updated": "2025-03-28"}, {"name": "lumitech", "description": null, "language": "JavaScript", "stars": 0, "url": "https://github.com/AleRodriguezCruz/lumitech", "demo": null, "updated": "2024-12-06"}, {"name": "Roseta", "description": "App Roseta inteligente", "language": "JavaScript", "stars": 0, "url": "https://github.com/AleRodriguezCruz/Roseta", "demo": null, "updated": "2024-10-07"}, {"name": "tamplete-vuejs", "description": null, "language": "Vue", "stars": 0, "url": "https://github.com/AleRodriguezCruz/tamplete-vuejs", "demo": null, "updated": "2026-04-16"}, {"name": "2025-2-8SE-INTELIGENCIA-ARTIFICIAL", "description": null, "language": "Python", "stars": 0, "url": "https://github.com/AleRodriguezCruz/2025-2-8SE-INTELIGENCIA-ARTIFICIAL", "demo": "https://2025-2-8-se-inteligencia-artificial.vercel.app", "updated": "2025-12-05"}, {"name": "backend1", "description": null, "language": "Python", "stars": 0, "url": "https://github.com/AleRodriguezCruz/backend1", "demo": null, "updated": "2025-11-25"}, {"name": "scanner-IP", "description": null, "language": "Python", "stars": 0, "url": "https://github.com/AleRodriguezCruz/scanner-IP", "demo": null, "updated": "2025-11-13"}, {"name": "juego-memoria-js", "description": null, "language": "JavaScript", "stars": 0, "url": "https://github.com/AleRodriguezCruz/juego-memoria-js", "demo": null, "updated": "2025-10-13"}, {"name": "Microdosis-de-Salud", "description": null, "language": "HTML", "stars": 0, "url": "https://github.com/AleRodriguezCruz/Microdosis-de-Salud", "demo": null, "updated": "2025-08-11"}, {"name": "xochicali", "description": null, "language": null, "stars": 0, "url": "https://github.com/AleRodriguezCruz/xochicali", "demo": null, "updated": "2025-08-07"}, {"name": "tienda2", "description": null, "language": "CSS", "stars": 0, "url": "https://github.com/AleRodriguezCruz/tienda2", "demo": null, "updated": "2025-07-30"}, {"name": "Tienda", "description": null, "language": "CSS", "stars": 0, "url": "https://github.com/AleRodriguezCruz/Tienda", "demo": null, "updated": "2025-07-30"}, {"name": "roseta_inteligente", "description": null, "language": null, "stars": 0, "url": "https://github.com/AleRodriguezCruz/roseta_inteligente", "demo": null, "updated": "2024-10-12"}, {"name": "Dashboard", "description": null, "language": null, "stars": 0, "url": "https://github.com/AleRodriguezCruz/Dashboard", "demo": null, "updated": "2024-10-05"}, {"name": "python", "description": "inicio", "language": null, "stars": 0, "url": "https://github.com/AleRodriguezCruz/python", "demo": null, "updated": "2024-01-25"}], "coursework": [{"name": "Automatas-2-2024", "description": "Repositorio para la materia Automatas-2", "language": "Python", "stars": 0, "url": "https://github.com/AleRodriguezCruz/Automatas-2-2024", "demo": null, "updated": "2024-09-12"}, {"name": "tareas_automata", "description": null, "language": "Python", "stars": 1, "url": "https://github.com/AleRodriguezCruz/tareas_automata", "demo": null, "updated": "2024-05-28"}, {"name": "2024-Automatas-1", "description": "python", "language": "Roff", "stars": 0, "url": "https://github.com/AleRodriguezCruz/2024-Automatas-1", "demo": null, "updated": "2024-05-28"}, {"name": "api-comandos-linux", "description": null, "language": "JavaScript", "stars": 0, "url": "https://github.com/AleRodriguezCruz/api-comandos-linux", "demo": null, "updated": "2026-02-25"}, {"name": "LABORATORIO-APIS---EVALUACI-N", "description": null, "language": "JavaScript", "stars": 0, "url": "https://github.com/AleRodriguezCruz/LABORATORIO-APIS---EVALUACI-N", "demo": null, "updated": "2025-11-11"}, {"name": "LABORATORIO-02---ASYNC-AWAIT", "description": null, "language": "HTML", "stars": 0, "url": "https://github.com/AleRodriguezCruz/LABORATORIO-02---ASYNC-AWAIT", "demo": null, "updated": "2025-10-26"}, {"name": "LABORATORIO-2---FETCH-ASYNC-AWAIT", "description": null, "language": "HTML", "stars": 0, "url": "https://github.com/AleRodriguezCruz/LABORATORIO-2---FETCH-ASYNC-AWAIT", "demo": null, "updated": "2025-10-26"}, {"name": "LABORATORIO-01---APIS-JAVASCRIPT", "description": null, "language": "HTML", "stars": 0, "url": "https://github.com/AleRodriguezCruz/LABORATORIO-01---APIS-JAVASCRIPT", "demo": null, "updated": "2025-10-18"}, {"name": "DESARROLLO-WEB-I", "description": null, "language": "JavaScript", "stars": 0, "url": "https://github.com/AleRodriguezCruz/DESARROLLO-WEB-I", "demo": null, "updated": "2025-10-18"}, {"name": "Desarrollo-backend-I-8-SS", "description": null, "language": null, "stars": 0, "url": "https://github.com/AleRodriguezCruz/Desarrollo-backend-I-8-SS", "demo": null, "updated": "2025-08-27"}, {"name": "solucionario", "description": null, "language": "HTML", "stars": 0, "url": "https://github.com/AleRodriguezCruz/solucionario", "demo": null, "updated": "2025-01-22"}, {"name": "examen", "description": "examen S.O", "language": null, "stars": 0, "url": "https://github.com/AleRodriguezCruz/examen", "demo": null, "updated": "2024-05-02"}, {"name": "Dise-o-web", "description": null, "language": null, "stars": 0, "url": "https://github.com/AleRodriguezCruz/Dise-o-web", "demo": null, "updated": "2024-02-16"}, {"name": "clase3", "description": null, "language": null, "stars": 0, "url": "https://github.com/AleRodriguezCruz/clase3", "demo": null, "updated": "2024-02-08"}, {"name": "reto_3", "description": null, "language": null, "stars": 0, "url": "https://github.com/AleRodriguezCruz/reto_3", "demo": null, "updated": "2024-02-08"}, {"name": "reto3", "description": null, "language": null, "stars": 0, "url": "https://github.com/AleRodriguezCruz/reto3", "demo": null, "updated": "2024-02-08"}, {"name": "reto2", "description": "reto2", "language": null, "stars": 0, "url": "https://github.com/AleRodriguezCruz/reto2", "demo": null, "updated": "2024-02-06"}, {"name": "primer_reto", "description": "primer reto", "language": null, "stars": 0, "url": "https://github.com/AleRodriguezCruz/primer_reto", "demo": null, "updated": "2024-02-06"}]}
+;
+
+const featuredBlurbs = {
+  "kitchenguard": "App para el control de inventario y caducidad de alimentos en cocina.",
+  "envialo": "Clon de WeTransfer construido con FastAPI, PostgreSQL y Supabase.",
+  "pokedesk": "Explorador de Pokémon construido en Vue, consumiendo la PokéAPI.",
+  "sistema-medico": "Sistema de gestión de citas y expedientes para consultorios médicos.",
+  "Emprende-IA": "Asistente con IA para emprendedores — ideación y planeación de negocio.",
+  "microdosisdesalud": "Sitio de e-commerce enfocado en bienestar y salud natural.",
+  "tienda-bienestar-femenino": "Tienda en línea de productos de bienestar femenino.",
+  "Sistema-de-Tickets": "Sistema de tickets de soporte construido en PHP.",
+  "Tienda-virtual": "Plantilla de tienda virtual con carrito de compras.",
+  "landingPage": "Landing page de producto para Lumitech."
+};
+
+function timeAgo(dateStr){
+  const d = new Date(dateStr);
+  const diff = Math.floor((Date.now() - d) / (1000*60*60*24));
+  if(diff < 30) return diff + "d";
+  if(diff < 365) return Math.floor(diff/30) + "m";
+  return Math.floor(diff/365) + "a";
+}
+function langBadge(lang){ return lang ? lang : "—"; }
+function esc(s){ return (s||"").replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+
+// Featured
+const featuredGrid = document.getElementById('featuredGrid');
+DATA.featured.forEach((r, i) => {
+  const desc = featuredBlurbs[r.name] || r.description || ("Proyecto en " + (r.language || "desarrollo") + ".");
+  const a = document.createElement('a');
+  a.className = 'feat-row reveal';
+  a.href = r.demo || r.url;
+  a.target = '_blank'; a.rel = 'noopener';
+  a.innerHTML = `
+    <span class="feat-index mono">${String(i+1).padStart(2,'0')}</span>
+    <div class="feat-body">
+      <h3>${esc(r.name)} ${r.demo ? '<span class="live-chip">en vivo</span>' : ''}</h3>
+      <p>${esc(desc)}</p>
+    </div>
+    <div class="feat-meta">
+      <span>${langBadge(r.language)}</span>
+      <div class="feat-arrow">↗</div>
+    </div>
+  `;
+  featuredGrid.appendChild(a);
+});
+
+// All projects + filters
+const allProjects = DATA.projects;
+const languages = ['all', ...new Set(allProjects.map(r => r.language).filter(Boolean))];
+document.getElementById('langCount').textContent =
+  new Set(DATA.featured.concat(allProjects).map(r=>r.language).filter(Boolean)).size;
+
+const tabgroup = document.getElementById('tabgroup');
+languages.slice(1).forEach(lang => {
+  const btn = document.createElement('button');
+  btn.className = 'tab';
+  btn.dataset.lang = lang;
+  btn.textContent = lang;
+  tabgroup.appendChild(btn);
+});
+
+let activeLang = 'all', query = '';
+
+function renderList(){
+  const container = document.getElementById('projectList');
+  container.innerHTML = '';
+  const filtered = allProjects.filter(r => {
+    const matchLang = activeLang === 'all' || r.language === activeLang;
+    const matchQuery = r.name.toLowerCase().includes(query.toLowerCase());
+    return matchLang && matchQuery;
+  });
+  document.getElementById('countNote').textContent = filtered.length + ' de ' + allProjects.length + ' proyectos';
+  if(filtered.length === 0){
+    container.innerHTML = '<div class="empty">Sin resultados para ese filtro.</div>';
+    return;
+  }
+  filtered.forEach(r => {
+    const a = document.createElement('a');
+    a.className = 'prow';
+    a.href = r.url; a.target = '_blank'; a.rel = 'noopener';
+    a.innerHTML = `
+      <span class="prow-name">${esc(r.name)}${r.description ? ' <span class="prow-desc">— '+esc(r.description)+'</span>' : ''}</span>
+      <span class="prow-dot">${r.demo ? '<span></span>' : ''}</span>
+      <span class="prow-lang">${langBadge(r.language)}</span>
+      <span class="prow-date">${timeAgo(r.updated)}</span>
+    `;
+    container.appendChild(a);
+  });
+}
+
+tabgroup.addEventListener('click', e => {
+  if(e.target.classList.contains('tab')){
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    e.target.classList.add('active');
+    activeLang = e.target.dataset.lang;
+    renderList();
+  }
+});
+document.getElementById('searchInput').addEventListener('input', e => {
+  query = e.target.value; renderList();
+});
+renderList();
+
+// Coursework
+const courseContainer = document.getElementById('courseList');
+DATA.coursework.forEach(r => {
+  const a = document.createElement('a');
+  a.className = 'prow';
+  a.href = r.url; a.target = '_blank'; a.rel = 'noopener';
+  a.innerHTML = `
+    <span class="prow-name">${esc(r.name)}${r.description ? ' <span class="prow-desc">— '+esc(r.description)+'</span>' : ''}</span>
+    <span class="prow-dot">${r.demo ? '<span></span>' : ''}</span>
+    <span class="prow-lang">${langBadge(r.language)}</span>
+    <span class="prow-date">${timeAgo(r.updated)}</span>
+  `;
+  courseContainer.appendChild(a);
+});
+
+// Scroll reveal
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+}, {threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
